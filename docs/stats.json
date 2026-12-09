@@ -1,8 +1,8 @@
 {
   "repository": "HimLeoing/dsh-progress",
   "package": "@himleoing/dsh-progress",
-  "updatedAt": "2026-12-08T20:55:38.507Z",
-  "chartsUpdatedAt": "2026-12-08T20:55:38.507Z",
+  "updatedAt": "2026-12-09T05:31:16.914Z",
+  "chartsUpdatedAt": "2026-12-09T05:31:16.914Z",
   "stars": [
     {
       "date": "2026-11-13",
@@ -106,6 +106,10 @@
     },
     {
       "date": "2026-12-08",
+      "count": 5
+    },
+    {
+      "date": "2026-12-09",
       "count": 5
     }
   ],
