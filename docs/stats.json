@@ -1,8 +1,8 @@
 {
   "repository": "HimLeoing/dsh-progress",
   "package": "@himleoing/dsh-progress",
-  "updatedAt": "2026-12-18T01:41:33.476Z",
-  "chartsUpdatedAt": "2026-12-18T01:41:33.476Z",
+  "updatedAt": "2026-12-18T13:58:30.930Z",
+  "chartsUpdatedAt": "2026-12-18T13:58:30.930Z",
   "stars": [
     {
       "date": "2026-11-13",
@@ -289,9 +289,13 @@
     {
       "date": "2026-12-16",
       "count": 54
+    },
+    {
+      "date": "2026-12-17",
+      "count": 51
     }
   ],
   "npmAvailable": true,
-  "npmDataThrough": "2026-12-16",
-  "npmTotalDownloads": 1699
+  "npmDataThrough": "2026-12-17",
+  "npmTotalDownloads": 1750
 }
