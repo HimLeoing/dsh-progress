@@ -42,6 +42,18 @@
 
 </details>
 
+## 并行操作
+
+<img align="right" width="310" src="docs/assets/parallel.png" alt="1 条前台操作和 7 条后台校验同时运行">
+
+这轮销售日报复核同时运行了七条后台校验。前台等待结果时，八条操作都在同一个面板里。
+
+- **看进展**　每行显示操作、状态和用时。有可测进度时显示百分比。
+- **看细节**　点击「展开描述」查看长任务名和计数，点击「并行操作」收起列表。点击最近操作可查看结果和耗时。
+- **找待办**　五项及以上的清单同时包含已完成和未完成项时，点「只看未完成」即可聚焦剩余工作。
+
+<br clear="right">
+
 ## 计划与执行记录
 
 在「插件 → 更多 → 时间线」开启时间线后，点击「计划参考」查看跨轮任务树。面板上方显示本轮执行进度，下方按工作量汇总计划进度。两者分别计算，完成一轮对话后仍能继续跟踪未完成的计划。
@@ -67,12 +79,12 @@
 
 ## 安装
 
-**0.2.1-rc1** 已在 Harness **0.3.0-rc.4 Web** 验证。该宿主要求 Node.js `^24.22.3 || >=26.13.1`。插件保留对 Harness >=0.2.2-rc.1 的兼容声明。
+**0.2.0-rc2** 已在 Harness **0.3.0-rc.4 Web** 验证。该宿主要求 Node.js `^24.22.3 || >=26.13.1`。插件保留对 Harness >=0.2.2-rc.1 的兼容声明。
 
-从 GitHub 安装本次候选版，或下载 [安装包](https://github.com/HimLeoing/dsh-progress/releases/download/v0.2.1-rc1/dsh-progress-0.2.1-rc1.tgz)。
+从 GitHub 安装本次候选版，或下载 [安装包](https://github.com/HimLeoing/dsh-progress/releases/download/v0.2.0-rc2/dsh-progress-0.2.0-rc2.tgz)。
 
 ```sh
-dsh plugin --profile web add "github:HimLeoing/dsh-progress#v0.2.1-rc1"
+dsh plugin --profile web add "github:HimLeoing/dsh-progress#v0.2.0-rc2"
 ```
 
 启用插件、重启 Harness 并刷新页面。旧版数据只在目标文件不存在时迁移，原文件保留。上方 npm 徽章独立显示 npm 渠道的版本。

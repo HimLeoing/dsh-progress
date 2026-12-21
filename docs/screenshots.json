@@ -1,18 +1,42 @@
 {
   "host": "DeepSeek Harness Web 0.3.0-rc.4",
-  "plugin": "0.2.1-rc1",
   "theme": "滑动变祖",
   "capture": "Chrome, 2x device scale. Panel and detail regions captured from the running plugin. The cover and annotated views use these screenshots.",
   "runs": [
     {
       "task": "Coffee shop report. Two subagents summarize sales and write tests. The lead runs four tests before creating the report, leaving a recheck pending.",
       "aiAssistance": false,
-      "images": ["turn-start.png", "turn-mid.png", "turn-complete.png", "panel-dark.png", "panel-light.png", "hero-local-overview.png", "hero-local-details.png", "harness-030.png"]
+      "images": [
+        "turn-start.png",
+        "turn-mid.png",
+        "turn-complete.png",
+        "panel-dark.png",
+        "panel-light.png",
+        "hero-local-overview.png",
+        "hero-local-details.png",
+        "harness-030.png"
+      ],
+      "build": "db5578a"
     },
     {
       "task": "Recheck the report and verify repeated categories. Five tests pass. Eight progress probes are recorded.",
       "aiAssistance": true,
-      "images": ["ai-assistance.png", "ai-diagnostics.png", "task-details.png", "developer-mode.png", "hero-ai-overview.png", "hero-ai-details.png"]
+      "images": [
+        "ai-assistance.png",
+        "ai-diagnostics.png",
+        "task-details.png",
+        "hero-ai-overview.png",
+        "hero-ai-details.png"
+      ],
+      "build": "db5578a"
+    },
+    {
+      "task": "Two rounds of seven concurrent read-only checks, each repeated twenty times. The foreground waits for results. Developer settings captured separately on the completed report.",
+      "build": "0.2.0-rc2",
+      "images": [
+        "parallel.png",
+        "developer-mode.png"
+      ]
     }
   ]
 }

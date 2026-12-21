@@ -1,14 +1,22 @@
 # Changelog
 
-## 0.2.1-rc1
+## 0.2.0-rc2
 
 ### 简体中文
+
+- 三条及以上并行操作直接显示紧凑列表，可整体收起或展开描述。区分前台与后台，显示每条操作的状态和用时。移除前台及后台各自的六条截断，后台输出刷新时保持顺序。
+- 最近操作可点击查看详情。修复任务清单标题缺失，长清单可只看未完成项，保留原有序号和权重。后台读取优先显示对应任务的描述。
+- 在 DSH 中实测七条后台校验和一条前台操作并行运行。
 
 - 中英文 README 先展示本地估算与 AI 辅助，再介绍任务过程、时间线和检查结果。插件详情与市场截图同步更新。
 - 在 Harness 0.3.0-rc.4 Web 实际运行咖啡店日报任务，展示两位子代理、测试后改动、复核及探针费用。更新黑金主题封面、界面标注和深浅色对照。
 - 安装包保留使用中的图片，排除重复的海报源文件。进度算法和 AI 默认设置保持不变。
 
 ### English
+
+- Three or more operations now appear in a collapsible list. See foreground and background work, status and elapsed time. Expand labels in place. Foreground and background lists no longer drop operations after six, and new output keeps the order stable.
+- Open the last action for details. Restored checklist headings and added an unfinished filter for long checklists, preserving numbering and weights. Output readers show the job description when available.
+- Verified seven background checks and one foreground operation running together in Harness.
 
 - Both READMEs open with local and AI-assisted estimates. Plan tracking and checks follow the walkthrough.
 - New captures from two live Harness 0.3.0-rc.4 Web runs show subagents, a report written after testing, a recheck, and probe costs. Includes updated covers, callouts and theme comparisons.

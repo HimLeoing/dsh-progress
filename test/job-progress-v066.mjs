@@ -25,6 +25,21 @@ try{
  const server=start('bash-server','serve','python3 -m http.server 8000');row=tracker.snapshot('root').commands[0];assert.equal(row.infinite,true);emit('tool/result',{message:{toolCallId:'serve',content:[{type:'text',text:'started background job bash-server'}]}});assert.equal(tracker.snapshot('root').commands[0].infinite,true)
  server.status='killed';event({type:'settled',job:server,cause:'kill',awaited:false});await Promise.resolve();assert.equal(tracker.snapshot('root').commands.length,0)
  const native=start('bash-native','native','node batch.mjs');append(native,'3/10\n');await Promise.resolve();assert.equal(tracker.snapshot('root').commands[0].known,false,'generic log fraction is not a declared work meter');native.progress='3/10';event({type:'progress',job:native});await Promise.resolve();assert.equal(tracker.snapshot('root').commands[0].percent,.3)
+ const batch=Array.from({length:8},(_,i)=>{
+  clock+=10
+  const job=start('batch-'+i,'run-'+i,'node check.mjs')
+  emit('tool/result',{message:{toolCallId:'run-'+i,content:[{type:'text',text:'started background job '+job.id}]}})
+  return job
+ })
+ const before=tracker.snapshot('root').commands
+ assert.ok(before.some(c=>c.id==='native'),'foreground remains visible')
+ assert.deepEqual(before.filter(c=>c.background).map(c=>c.jobId),batch.map(j=>j.id))
+ append(batch[1],'4/10\n');await Promise.resolve()
+ assert.deepEqual(tracker.snapshot('root').commands.map(c=>c.id),before.map(c=>c.id),'new output does not reorder the list')
+ emit('tool/call',{name:'job_output',callId:'read-batch',arguments:JSON.stringify({job_id:batch[1].id})})
+ assert.equal(tracker.snapshot('root').commands.find(c=>c.id==='read-batch').label,'Fixture command')
+ emit('tool/result',{message:{toolCallId:'read-batch',content:[{type:'text',text:'running'}]}})
+ assert.equal(tracker.snapshot('root').lastTool.label,'Fixture command')
  assert.ok(reads>0);assert.equal(listeners.size,1);tracker.dispose();assert.equal(listeners.size,0)
  console.log('native job progress passed: non-consuming offsets, live counters/ETA, repeated evidence age, foreground/background dedupe, service lifetime, native channel and disposal')
 }finally{tracker.dispose();Date.now=realNow}

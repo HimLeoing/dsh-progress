@@ -42,6 +42,18 @@ The report was written after the first test run, so the panel flagged a recheck.
 
 </details>
 
+## Parallel operations
+
+<img align="right" width="310" src="docs/assets/parallel.png" alt="Seven background checks and one foreground operation">
+
+Seven checks run in the background while the lead waits for results. All eight operations appear in one panel.
+
+- **Track work** by status and elapsed time. A percentage appears when progress can be measured or estimated.
+- **Inspect details** with **Full labels**. Select the heading to collapse the list or the last action to see its outcome and duration.
+- **Find open tasks** with **Unfinished only** on checklists of five or more items that include both finished and unfinished work.
+
+<br clear="right">
+
 ## Plan and activity
 
 Enable **Plugins → More → Timeline** and select the plan in the panel to see tasks across turns. The top bar follows the current turn. The plan weighs work across tasks and can stay open after a turn finishes.
@@ -67,12 +79,12 @@ Developer mode is off by default. Local logs may contain conversation and file e
 
 ## Install
 
-**0.2.1-rc1** was tested on Harness **0.3.0-rc.4 Web**. This host requires Node.js `^24.22.3 || >=26.13.1`. The plugin retains its Harness >=0.2.2-rc.1 minimum.
+**0.2.0-rc2** was tested on Harness **0.3.0-rc.4 Web**. This host requires Node.js `^24.22.3 || >=26.13.1`. The plugin retains its Harness >=0.2.2-rc.1 minimum.
 
-Install this candidate from GitHub or download the [archive](https://github.com/HimLeoing/dsh-progress/releases/download/v0.2.1-rc1/dsh-progress-0.2.1-rc1.tgz).
+Install this candidate from GitHub or download the [archive](https://github.com/HimLeoing/dsh-progress/releases/download/v0.2.0-rc2/dsh-progress-0.2.0-rc2.tgz).
 
 ```sh
-dsh plugin --profile web add "github:HimLeoing/dsh-progress#v0.2.1-rc1"
+dsh plugin --profile web add "github:HimLeoing/dsh-progress#v0.2.0-rc2"
 ```
 
 Enable the plugin, restart Harness and reload the page. Eligible legacy data is copied only when destination files are absent. The originals remain intact. The npm badge tracks the separate npm channel.

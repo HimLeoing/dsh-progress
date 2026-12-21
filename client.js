@@ -175,8 +175,23 @@ window.__ModuleLoader__.load({
       '.dtp-dot{width:5px;height:5px;flex:none;border-radius:50%;background:var(--dsw-alias-label-secondary)}',
       '.dtp-dot[data-state="running"]{background:var(--dsw-alias-brand-primary)}',
       '.dtp-card{max-height:max(80px,calc(100dvh - var(--dtp-top,96px) - 12px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}',
+      '.dtp-card>.dtp-block .dtp-sub{white-space:normal;overflow-wrap:anywhere;display:block}',
       '.dtp-operationmeta{font-size:10px;color:var(--dsw-alias-label-secondary);font-variant-numeric:tabular-nums;margin-top:4px}',
-      '.dtp-more{font-size:10px;color:var(--dsw-alias-label-secondary);display:block;margin-top:6px}',
+      '.dtp-ops{margin-top:10px;border-top:1px solid var(--dsw-alias-border-l2)}',
+      '.dtp-ops-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:8px 0 4px;font-size:11px}',
+      '.dtp-ops-head button,.dtp-card button.dtp-recent-inline{appearance:none;border:none;color:inherit;background:transparent;font:inherit;cursor:pointer;padding:0;text-align:start}',
+      '.dtp-ops-head button:first-child{font-weight:600}.dtp-ops-head button:last-child{font-size:10px;color:var(--dsw-alias-label-secondary);text-decoration:underline;text-underline-offset:3px}',
+      '.dtp-ops-head button:first-child:before{content:"▾";display:inline-block;margin-inline-end:5px}.dtp-ops-head button[aria-expanded=false]:before{content:"▸"}',
+      '.dtp-ops-body,.dtp-workers[data-list="1"]{max-height:min(245px,34dvh);overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}',
+      '.dtp-ops-body .dtp-block{margin:0;padding:7px 0}.dtp-ops-body .dtp-block+.dtp-block{border-top:1px solid var(--dsw-alias-border-l2)}',
+      '.dtp-ops-body[data-list="1"] .dtp-block{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:7px;padding:6px 1px;line-height:16px}',
+      '.dtp-ops-body[data-list="1"] .dtp-labelrow{min-width:0;flex-wrap:nowrap}.dtp-ops-body[data-list="1"] .dtp-sub{flex:1 1 0;color:var(--dsw-alias-label-primary);display:block;white-space:nowrap}',
+      '.dtp-ops-body[data-list="1"] .dtp-k{font-size:10px}.dtp-ops-body[data-list="1"] .dtp-v{color:var(--dsw-alias-brand-primary);max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.dtp-ops-body[data-list="1"] .dtp-bar{position:absolute;inset:auto 0 0;height:2px;margin:0}.dtp-ops-body[data-list="1"] .dtp-operationmeta{margin:0;text-align:end}',
+      '.dtp-ops-body[data-list="0"] .dtp-block .dtp-sub{white-space:normal;display:block;overflow-wrap:anywhere;line-height:1.5}',
+      '.dtp-ops-body .dtp-labelrow{margin-bottom:0;flex-wrap:wrap}.dtp-ops-body .dtp-v{margin-inline-start:auto}.dtp-ops-body .dtp-sub{flex:1 1 70px}',
+      '.dtp-ops button:focus-visible,.dtp-recent-inline:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}',
+      '.dtp-last-info{margin-top:6px;padding:7px 9px;background:color-mix(in srgb,currentColor 5%,transparent);border-radius:7px;font-size:11px;line-height:1.55;overflow-wrap:anywhere}.dtp-last-info small{display:block;color:var(--dsw-alias-label-secondary)}',
       '.dtp-trend-scroll{max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--dsw-alias-border-l2) transparent}.dtp-trend-scroll .dtp-sparkline{height:76px;max-width:none}.dtp-trend-scroll:focus-visible{outline:1px solid var(--dsw-alias-brand-primary);outline-offset:2px}.dtp-point-tip{display:none}.dtp-trend-point:hover .dtp-point-tip,.dtp-trend-point:focus-within .dtp-point-tip{display:block}.dtp-trend-point circle:focus{outline:none;stroke:var(--dsw-alias-label-primary);stroke-width:1}',
       '.dtp-point-tooltip{position:fixed;inset:auto;margin:0;box-sizing:border-box;z-index:1000;pointer-events:none;width:max-content;max-width:min(240px,calc(100vw - 16px));padding:7px 9px;border-radius:7px;border:1px solid var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font-size:11px;line-height:1.5;box-shadow:0 4px 14px #0002;overflow-wrap:anywhere}.dtp-point-owner{font-weight:550;margin-bottom:3px}',
       '.dtp-history-reference{font-size:9px;color:var(--dsw-alias-label-secondary);opacity:.8;margin:4px 0 6px}',
@@ -283,7 +298,7 @@ window.__ModuleLoader__.load({
     /* state store                                                         */
     /* ------------------------------------------------------------------ */
 
-    const CLIENT_VERSION = '0.2.1-rc1'
+    const CLIENT_VERSION = '0.2.0-rc2'
     const monotonicNow=()=>typeof performance!=='undefined'&&typeof performance.now==='function'?performance.now():Date.now()
     const compatClamp=(n,max=.99)=>Math.max(0,Math.min(max,Number.isFinite(n)?n:0))
     const normalized=a=>{if(!a?.length||a.some(n=>!Number.isFinite(n)||n<=0))return null;const sum=a.reduce((x,y)=>x+y,0);return a.map(n=>n/sum)}
@@ -601,7 +616,7 @@ window.__ModuleLoader__.load({
           { className: 'dtp-labelrow' },
           h('span', { className: 'dtp-k' }, label),
           h('span', { className: 'dtp-sub', title: title ?? subtitle }, subtitle),
-          h('span', { className: 'dtp-v' }, value),
+          h('span', { className: 'dtp-v', title:value }, value),
         ),
         noBar ? null : h(Bar, { value: percent, shimmer, tone, label:`${label} · ${subtitle ?? ''}` }),
         meta ? h('div', {className:'dtp-operationmeta'}, meta) : null,
@@ -835,6 +850,10 @@ window.__ModuleLoader__.load({
       const detailsButton = useRef(null)
       const detailsId = useRef(`dtp-details-${Math.random().toString(36).slice(2)}`)
       const [teamLayout,setTeamLayout]=useState(null)
+      const [opsOpen,setOpsOpen]=useState(true)
+      const [opsList,setOpsList]=useState(true)
+      const [recentOpen,setRecentOpen]=useState(false)
+      const [unfinishedOnly,setUnfinishedOnly]=useState(false)
       const [focusedWorker,setFocusedWorker]=useState(null)
       const root=snapshot.data?.progress
       const focused=focusedWorker&&(root?.children??[]).find(child=>child.id===focusedWorker)
@@ -849,7 +868,16 @@ window.__ModuleLoader__.load({
       const now = useTicker(onConversation && connected && (running || updating))
       const headerTop=useHeaderTop(p?.sessionId,onConversation)
       const panelPosition=useDraggablePanel(headerTop,collapsed)
-      useEffect(() => { setDetails(false) }, [p?.sessionId, p?.turn])
+      useEffect(() => {
+        setDetails(false)
+        setOpsOpen(true)
+        setOpsList(true)
+        setTeamLayout(null)
+        setUnfinishedOnly(false)
+      }, [p?.sessionId, p?.turn])
+      useEffect(()=>{setRecentOpen(false)},[p?.sessionId,p?.turn,p?.lastTool?.id])
+      const commands = p?.commands ?? (p?.command?.active ? [p.command] : [])
+      useEffect(()=>{if(commands.length<3)setOpsOpen(true)},[commands.length<3])
       useEffect(()=>{store.setObserving?.(onConversation);return()=>store.setObserving?.(false)},[store,onConversation])
       const readStatus=useSessionStatus??noSessionStatus
       const pending=readStatus(statuses=>!!statuses?.get?.(p?.sessionId)?.pendingInteraction)
@@ -896,7 +924,6 @@ window.__ModuleLoader__.load({
       const estimateOnce=async()=>{setAiBusy(true);setAiError('');try{await postJson(`${API.probe}?session=${encodeURIComponent(p.sessionId)}`);await store.refresh()}catch(error){setAiError(error.message)}finally{setAiBusy(false)}}
       const plan = p?.plan ?? {items:[],done:bar.done ?? 0,total:bar.total ?? 0}
       const completedPlanIds = new Set(plan.items.filter(item=>item.status==='completed').map(item=>String(item.id)))
-      const commands = p?.commands ?? (p?.command?.active ? [p.command] : [])
       const children = p?.children ?? []
       const compactTeam=children.length>1 && (teamLayout??(children.length>=5))
       const split=display.local?.breakdown
@@ -919,7 +946,11 @@ window.__ModuleLoader__.load({
         tree.paused?text(tree.paused+' 项暂停',tree.paused+' paused'):null,
         tree.focus?.priority,tree.focus?.title,
       ].filter(Boolean).join(' · ')
-      const currentOperation=commands.filter(row=>!row.infinite).at(-1)??p?.preparing
+      const currentOperation=commands.findLast(row=>!row.background&&!row.infinite)??p?.preparing??commands.findLast(row=>!row.infinite)
+      const backgroundCount=commands.filter(row=>row.background).length
+      const parallelSummary=commands.length>=3 ? (backgroundCount
+        ? text('前台 '+(commands.length-backgroundCount)+' · 后台 '+backgroundCount,'Foreground '+(commands.length-backgroundCount)+' · Background '+backgroundCount)
+        : text('并行执行中','Running in parallel')) : null
       const localStage=({discover:text('搜集与分析','Gathering and analysis'),implement:text('产出与完善','Producing and refining'),verify:text('核对与验证','Checking and validation'),deliver:text('整理与交付','Preparing delivery')})[display.local?.stage]??phaseText
       const localSummary=plan.coverage==='delegated' && runningChildren>0 && !currentOperation
         ? text(runningChildren+' 位子代理并行执行',runningChildren+' workers running in parallel')
@@ -927,16 +958,37 @@ window.__ModuleLoader__.load({
         : display.source?.startsWith('local-')?(p?.task?.label?`${text('推进任务','Working on task')} · ${p.task.label}`:`${({research:text('资料调研','Research'),build:text('项目实现','Implementation'),writing:text('内容创作','Writing'),general:text('整体任务','Overall task')})[display.local?.kind]??text('整体任务','Overall task')} · ${localStage}`):null
       const stopLabel=({blocked:text('等待解除阻塞','Blocked'),error:text('本轮执行出错','Turn failed'),
         aborted:text('本轮已取消','Turn cancelled'),'max-tokens':text('已达输出上限','Output limit reached')})[p?.endReason]
-      const summary=pending&&!p?.historical?text('等待你处理','Waiting for your input'):p?.unavailable?text('未记录此轮进度','No progress recorded for this turn'):display.source==='final-response'?text('正在输出答复','Writing response'):updating?t.updating:status==='completed'?tree||p?.audit?.failed||p?.audit?.pending?text('本轮已结束','Turn ended'):text('任务已完成','Task completed'):status==='interrupted'?stopLabel??text('任务已停止','Task stopped'):!running?text('等待开始','Ready to start'):localSummary??(currentOperation?`${!commands.length&&p?.preparing?text('准备 · ','Preparing · '):''}${toolNames[currentOperation.name]??currentOperation.name}${currentOperation.label?` · ${currentOperation.label}`:''}`:children.some(child=>child.status==='running')?text(`${children.filter(child=>child.status==='running').length} 位队友并行执行`,'Teammates working in parallel'):p?.task?.label||`${text('第','Step ')}${Math.max(1,p?.steps??1)}${text('步 · ',' · ')}${phaseText==='继续处理'?text('推敲执行方案','Working through the approach'):phaseText}`)
-      const summaryCount=!focused&&bar.mode==='agents'?`${completedChildren}/${children.length} ${text('子代理','workers')}`:plan.total?`${plan.done}/${plan.total} ${text('项','tasks')}`:hasSession?`${p?.operations?.completed??0} ${text('次操作','operations')}`:''
+      const summary=pending&&!p?.historical?text('等待你处理','Waiting for your input'):p?.unavailable?text('未记录此轮进度','No progress recorded for this turn'):display.source==='final-response'?text('正在输出答复','Writing response'):updating?t.updating:status==='completed'?tree||p?.audit?.failed||p?.audit?.pending?text('本轮已结束','Turn ended'):text('任务已完成','Task completed'):status==='interrupted'?stopLabel??text('任务已停止','Task stopped'):!running?text('等待开始','Ready to start'):parallelSummary??localSummary??(currentOperation?`${!commands.length&&p?.preparing?text('准备 · ','Preparing · '):''}${toolNames[currentOperation.name]??currentOperation.name}${currentOperation.label?` · ${currentOperation.label}`:''}`:children.some(child=>child.status==='running')?text(`${children.filter(child=>child.status==='running').length} 位队友并行执行`,'Teammates working in parallel'):p?.task?.label||`${text('第','Step ')}${Math.max(1,p?.steps??1)}${text('步 · ',' · ')}${phaseText==='继续处理'?text('推敲执行方案','Working through the approach'):phaseText}`)
+      const summaryCount=!focused&&bar.mode==='agents'?`${completedChildren}/${children.length} ${text('子代理','workers')}`:plan.total?`${plan.done}/${plan.total} ${text('项','tasks')}`:running&&commands.length?`${commands.length} ${text('项进行中','running')}`:hasSession?`${p?.operations?.completed??0} ${text('次操作','operations')}`:''
       const commandLabel = (row) => `${toolNames[row.name] ?? row.name}${row.label ? ` · ${row.label}` : ''}`
-      const commandRow = (row) => {
+      const commandRow = (row,index) => {
         const supported=['declared','history','native','native-progress','frames','ffmpeg-frames','ffmpeg-time','tqdm'].includes(row.source)
         const rest=supported?remaining(row):null,known=supported&&row.known&&(!['declared','history'].includes(row.source)||rest!==null)
         const statusText=row.state==='stopping'?text('正在停止','Stopping'):row.infinite?text('常驻服务 ∞','Service ∞'):row.state==='finishing'?text('收尾中','Finalizing'):row.stale?text('等待进度更新','Awaiting update'):row.overdue?text('超出估计 · 运行中','Estimate exceeded · running'):rest!==null?`${t.remainingAbout} ${countdown(rest)}`:text('执行中','Running')
         const count=Number.isFinite(row.current)&&Number.isFinite(row.total)?` · ${row.unit==='media-ms'?`${countdown(row.current)}/${countdown(row.total)}`:`${row.current}/${row.total}${row.unit==='frames'?text('帧',' frames'):text('项',' items')}`}${row.reset?text(' · 计数已重置',' · Counter reset'):''}`:''
-        return h(Block,{key:row.id??row.name,label:toolNames[row.name]??t.command,subtitle:row.label,value:stale?t.lastKnown:statusText,percent:row.percent,shimmer:!known,noBar:row.infinite,meta:`${t.used} ${duration(elapsed(row.elapsedMs))}${count}${row.source==='history'?text(' · 历史估计',' · Historical estimate'):''}`,title:`${commandLabel(row)}${row.samples?` · ${text('历史样本','Past runs')} ${row.samples}`:''}`})
+        if(commands.length>=3 && opsList){
+          const name=toolNames[row.name]??row.name??t.command
+          const stateLabel=stale?t.lastKnown:known&&!row.stale&&!row.infinite&&!row.overdue&&row.state!=='stopping'&&row.state!=='finishing'&&Number.isFinite(row.percent)
+            ? (row.estimated?'≈':'')+Math.round(row.percent*100)+'%' : statusText
+          return h(Block,{key:row.id??index,label:row.background?text('后台','BG'):name,
+            subtitle:row.label||(row.background?name:''),value:stateLabel,
+            noBar:!known||row.infinite,percent:row.percent,meta:duration(elapsed(row.elapsedMs)),
+            title:commandLabel(row)+' · '+statusText+count})
+        }
+        return h(Block,{key:row.id??index,label:(row.background?text('后台 · ','BG · '):'')+(toolNames[row.name]??row.name??t.command),subtitle:row.label,value:stale?t.lastKnown:statusText,percent:row.percent,shimmer:!known,noBar:row.infinite,meta:`${t.used} ${duration(elapsed(row.elapsedMs))}${count}${row.source==='history'?text(' · 历史估计',' · Historical estimate'):''}`,title:`${commandLabel(row)}${row.samples?` · ${text('历史样本','Past runs')} ${row.samples}`:''}`})
       }
+      const opsId=detailsId.current+'-operations'
+      const parallelLabel=text('并行操作','Parallel operations')
+      const operations=commands.length<3 ? commands.map(commandRow) :
+        h('section',{className:'dtp-ops','aria-label':parallelLabel},
+          h('div',{className:'dtp-ops-head'},
+            h('button',{type:'button','aria-expanded':opsOpen,'aria-controls':opsId,
+              onClick:()=>setOpsOpen(value=>!value)},parallelLabel+' · '+commands.length),
+            opsOpen?h('button',{type:'button','aria-controls':opsId,onClick:()=>setOpsList(value=>!value)},
+              opsList?text('展开描述','Full labels'):text('紧凑显示','Compact')):null),
+          h('div',{id:opsId,className:'dtp-ops-body',hidden:!opsOpen,'data-list':opsList?'1':'0',
+            role:'region',tabIndex:0,'aria-label':text('运行中的操作','Running operations')},
+            opsOpen?commands.map(commandRow):null))
       const childRow=(child)=>{
         const d=child.display??{},retained=child.status==='running'&&!d.percentKnown&&Number.isFinite(d.retainedPercent),known=child.status==='completed'||d.percentKnown===true||retained,value=child.status==='completed'?1:retained?d.retainedPercent:d.percent??0
         if(compactTeam){
@@ -966,9 +1018,13 @@ window.__ModuleLoader__.load({
       const chevron = h('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',strokeWidth:1.8,'aria-hidden':true,style:{transform:collapsed?'rotate(-90deg)':'none'}},h('path',{d:'M6 9l6 6 6-6'}))
       const recentText=p?.lastTool?`${toolNames[p.lastTool.name]??p.lastTool.name}${p.lastTool.label?` · ${p.lastTool.label}`:''}`:''
       const recentOutcome=p?.lastTool?`${p.lastTool.status==='failed'?text('未成功完成','Did not complete'):p.lastTool.status==='background'?text('已转入后台','Running in background'):t.done} · ${duration(Math.max(1,p.lastTool.ms))}`:''
-      const checklistContents=plan.items.length?h(React.Fragment,
-        h('div',{className:'dtp-detailheading'},`${plan.coverage==='delegated'?text('分工清单','Delegated tasks'):t.todos}${plan.total?` · ${plan.done}/${plan.total}`:''}`),
-        plan.items.length ? h('ol',{className:'dtp-plan'},...plan.items.map((item,index)=>h('li',{key:item.id ?? `${index}:${item.content}`,'data-state':item.status},h('span',{className:'dtp-planmark','aria-label':item.status==='completed'?t.done:item.status==='in_progress'?text('进行中','In progress'):text('待处理','Pending')},item.status==='completed'?'✓':item.status==='in_progress'?'●':String(index+1)),h('span',{className:'dtp-plantext'},item.content),display.weights?.[index]?h('span',{className:'dtp-dependent',title:plan.coverage==='delegated'?text('分工内部权重','Weight within delegated work'):text('任务权重','Task weight')},`${Math.round(display.weights[index]*100)}%`):null,item.status!=='completed'&&item.blockedBy?.some(id=>!completedPlanIds.has(String(id)))?h('span',{className:'dtp-dependent'},text('待前置任务','Blocked')):null))) : null,
+      const canFilter=plan.items.length>=5 && plan.items.some(row=>row.status==='completed') && plan.items.some(row=>row.status!=='completed')
+      const hideDone=canFilter && unfinishedOnly
+      const checklistContents=plan.items.length?h(React.Fragment,null,
+        h('div',{className:'dtp-detailheading dtp-team-heading'},`${plan.coverage==='delegated'?text('分工清单','Delegated tasks'):t.todos}${plan.total?` · ${plan.done}/${plan.total}`:''}`,
+          canFilter?h('button',{type:'button','aria-pressed':hideDone,onClick:()=>setUnfinishedOnly(!hideDone)},
+            hideDone?text('显示全部','Show all'):text('只看未完成','Unfinished only')):null),
+        plan.items.length ? h('ol',{className:'dtp-plan'},...plan.items.map((item,index)=>hideDone&&item.status==='completed'?null:h('li',{key:item.id ?? `${index}:${item.content}`,'data-state':item.status},h('span',{className:'dtp-planmark','aria-label':item.status==='completed'?t.done:item.status==='in_progress'?text('进行中','In progress'):text('待处理','Pending')},item.status==='completed'?'✓':item.status==='in_progress'?'●':String(index+1)),h('span',{className:'dtp-plantext'},item.content),display.weights?.[index]?h('span',{className:'dtp-dependent',title:plan.coverage==='delegated'?text('分工内部权重','Weight within delegated work'):text('任务权重','Task weight')},`${Math.round(display.weights[index]*100)}%`):null,item.status!=='completed'&&item.blockedBy?.some(id=>!completedPlanIds.has(String(id)))?h('span',{className:'dtp-dependent'},text('待前置任务','Blocked')):null))) : null,
         plan.total>plan.items.length ? h('p',{className:'dtp-explain'},`${text('另有','Also')} ${plan.total-plan.items.length} ${text('项未展开','items not shown')}`) : null):null
       const probeUsage=observer.turnUsage??{},probeCostLabel=text('本轮费用 ≈','Probe cost ≈')
       const probeCost=probeUsage.costPending?'…':!(probeUsage.pricedRequests>0)&&probeUsage.requests>0?'—':`¥${Number(probeUsage.costCny??0).toLocaleString('zh-CN',{maximumFractionDigits:probeUsage.costCny>0&&probeUsage.costCny<.0001?6:4})}${probeUsage.unpricedRequests>0?'+':''}`
@@ -977,10 +1033,9 @@ window.__ModuleLoader__.load({
       if(status==='completed'&&(observer.history??[]).length)historyPoints.push({percent:1,at:p?.endedAt??now,kind:'actual'})
       const update=snapshot.data?.update??{}
       const applyUpdate=async()=>{if(typeof window.confirm==='function'){if(!window.confirm(text(`安装 v${update.version} 后将重启 DSH，是否继续？`,`Install v${update.version} and restart DSH?`)))return}else if(!updateConfirm){setUpdateConfirm(true);return}setUpdateBusy(true);setAiError('');try{await postJson(API.update,{});await store.refresh()}catch(error){setAiError(error.message)}finally{setUpdateBusy(false);setUpdateConfirm(false)}}
-      const detailsContents = h('div',{id:detailsId.current,className:'dtp-details','data-content':plan.items.length||commands.length>2?'1':'0',role:'region','aria-label':text('任务进度详情','Progress details')},
+      const detailsContents = h('div',{id:detailsId.current,className:'dtp-details','data-content':plan.items.length?'1':'0',role:'region','aria-label':text('任务进度详情','Progress details')},
         h(TimelineDetails,{key:JSON.stringify([p?.sessionId,p?.turn,tree?.id]),p,text,names:toolNames,ctx}),
         checklistContents,
-        commands.length>2 ? h('div',null,h('div',{className:'dtp-detailheading'},`${text('并行操作','Parallel operations')} · ${commands.length}`),...commands.slice(2).map(commandRow)) : null,
 
         h('div',{id:`${detailsId.current}-diagnostics`,className:'dtp-diagnostics',role:'region','aria-label':text('预测诊断详情','Forecast diagnostics details')},
         updateConfirm?h('p',{className:'dtp-explain',role:'status'},text('再次点击确认：安装完成后将重启 DSH。','Click again to confirm: DSH will restart after installation.')):null,
@@ -1013,7 +1068,8 @@ window.__ModuleLoader__.load({
           p?.historical?h('div',{className:'dtp-history-reference'},text(`第 ${p.turn} 轮 · 历史进度`,`Turn ${p.turn} · Historical progress`)):null,
           focused?h('div',{className:'dtp-worker-nav'},h('button',{type:'button',onClick:()=>{setFocusedWorker(null);store.setWorker?.(null)}},text('‹ 主任务','‹ Main task')),h('span',{title:focused.label},focused.label)):null,
           stale?h('div',{className:'dtp-notice',role:'status'},t.disconnected):null,
-          h('div',{className:'dtp-total'},h('div',{className:'dtp-totalrow'},h('span',{className:'dtp-current-summary',title:summary},summary),h('span',{className:'dtp-summary-count'},summaryCount)),h(Bar,{value:percent,shimmer:running&&!determinate,label:t.progress}),!updating&&(p?.lastTool||hasSession)?h('div',{className:'dtp-totalmeta'},p?.lastTool?h('span',{className:'dtp-recent-inline',title:`${text('最近操作','Last operation')} · ${recentText} · ${recentOutcome}`,'aria-label':`${text('最近操作','Last operation')}: ${recentText} · ${recentOutcome}`},h('span',{className:'dtp-recent-state','data-failed':p.lastTool.status==='failed'?'1':'0','aria-hidden':true},p.lastTool.status==='failed'?'!':p.lastTool.status==='background'?'↗':'✓'),h('span',{className:'dtp-recent-text'},recentText)):h('span'),h('span',{className:'dtp-task-times'},h('span',{className:'dtp-totalelapsed'},typeof bar.elapsedMs==='number'?`${focused?text('累计','Total'):t.used} ${duration(running?elapsed(bar.elapsedMs):bar.elapsedMs)}`:''),running?h('span',{className:'dtp-totalremaining',title:text('按当前进度和已用时间估算；新进展或返工时重估','Estimated from progress and elapsed time; updates with new evidence')},taskRemainingText):null)):null),
+          h('div',{className:'dtp-total'},h('div',{className:'dtp-totalrow'},h('span',{className:'dtp-current-summary',title:summary},summary),h('span',{className:'dtp-summary-count'},summaryCount)),h(Bar,{value:percent,shimmer:running&&!determinate,label:t.progress}),!updating&&(p?.lastTool||hasSession)?h('div',{className:'dtp-totalmeta'},p?.lastTool?h('button',{type:'button',className:'dtp-recent-inline','aria-expanded':recentOpen,onClick:()=>setRecentOpen(v=>!v),title:`${text('最近操作','Last operation')} · ${recentText} · ${recentOutcome}`,'aria-label':`${text('最近操作','Last operation')}: ${recentText} · ${recentOutcome}`},h('span',{className:'dtp-recent-state','data-failed':p.lastTool.status==='failed'?'1':'0','aria-hidden':true},p.lastTool.status==='failed'?'!':p.lastTool.status==='background'?'↗':'✓'),h('span',{className:'dtp-recent-text'},recentText)):h('span'),h('span',{className:'dtp-task-times'},h('span',{className:'dtp-totalelapsed'},typeof bar.elapsedMs==='number'?`${focused?text('累计','Total'):t.used} ${duration(running?elapsed(bar.elapsedMs):bar.elapsedMs)}`:''),running?h('span',{className:'dtp-totalremaining',title:text('按当前进度和已用时间估算；新进展或返工时重估','Estimated from progress and elapsed time; updates with new evidence')},taskRemainingText):null)):null),
+          recentOpen&&p?.lastTool?h('div',{className:'dtp-last-info'},recentText,h('small',null,recentOutcome)):null,
           !updating && p?.audit ? h(CheckStatus,{audit:p.audit,text,tree,details}) : null,
           tree && !updating ? h('button',{className:'dtp-tl-chip',type:'button',
             'aria-expanded':details,'aria-controls':detailsId.current,onClick:()=>setDetails(value=>!value)},
@@ -1023,14 +1079,13 @@ window.__ModuleLoader__.load({
             treeSummary ? h('small',{title:treeSummary},treeSummary) : null) : null,
           running&&display.historicalAi?h('div',{className:'dtp-history-reference'},`${text('上次 AI 估计','Last AI estimate')} ≈${Math.round(display.historicalAi.percent*100)}%${display.source==='local-bridge'?text(' · 当前按清单衔接',' · Now following completed items'):''}${display.bridgePaused?text(' · 范围已变，暂停衔接',' · Scope changed; checkpoint paused'):''}`):null,
           !updating && running && p?.preparing ? h(Block,{label:`${text('准备','Preparing ')}${toolNames[p.preparing.name] ?? text('操作','operation')}`,subtitle:p.preparing.label,value:text('生成中','Generating'),shimmer:true,meta:`${t.used} ${duration(elapsed(p.preparing.elapsedMs))}`,title:p.preparing.label}):null,
-          !updating ? commands.slice(0,2).map(commandRow):null,
-          commands.length>2?h('span',{className:'dtp-more'},`+${commands.length-2} ${text('个并行操作','parallel operations')}`):null,
+          !updating ? operations:null,
           children.length?h('div',{className:'dtp-children'},h('div',{className:'dtp-detailheading dtp-team-heading'},`${t.agents} · ${childSummary}`,
             children.length>1?h('button',{type:'button',onClick:()=>setTeamLayout(!compactTeam)},compactTeam?text('切换卡片','Cards'):text('紧凑列表','List')):null),
             split?h('div',{className:'dtp-split',title:text('本轮本地估算按主任务 30%、分工 70% 合成','Local estimate uses 30% lead and 70% delegated work')},
               h('span',null,text('主任务 ≈','Lead ≈'),Math.round(split.lead*100),'%'),
               h('span',null,text('分工 ≈','Team ≈'),Math.round(split.delegated*100),'%')):null,
-            h('div',{className:'dtp-workers','data-list':compactTeam?'1':'0','data-count':children.length,style:{gridTemplateColumns:`repeat(${children.length===1?1:children.length===2||children.length===4?2:3},minmax(0,1fr))`}},...children.map(childRow))):null,
+            h('div',{className:'dtp-workers',tabIndex:compactTeam?0:undefined,'data-list':compactTeam?'1':'0','data-count':children.length,style:{gridTemplateColumns:`repeat(${children.length===1?1:children.length===2||children.length===4?2:3},minmax(0,1fr))`}},...children.map(childRow))):null,
           aiError?h('p',{className:'dtp-explain',role:'status'},text('设置或估计未成功，请稍后重试。','Could not update; try again shortly.')):null,
           details?detailsContents:null)))
     }
