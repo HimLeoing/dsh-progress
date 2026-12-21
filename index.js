@@ -19,7 +19,8 @@ import {restartPluginHost} from './lib/plugin-restart.js'
 
 export const name = 'dsh-progress'
 export const inject = ['webServer']
-const VERSION='0.1.1-rc3'
+import manifest from './package.json' with {type:'json'}
+const VERSION=manifest.version
 
 /** Reply with JSON and no caching. */
 function sendJson(res, status, body) {
@@ -100,8 +101,8 @@ export function apply(ctx) {
   const quote=createProbeCost()
   ai=createAiProgress({probe,snapshot:id=>tracker.snapshot(id),setModel:(id,value)=>tracker.setModel(id,value),recordObservation:(id,value)=>tracker.recordObservation(id,value),quote,history:createProbeHistory(PROBE_LOG,{quote}),log:logProbe})
   let updatePort=null,restartTimer=null,updateDisposed=false
-  const updater=createPluginUpdater({version:VERSION,developerMode:()=>ai.settings.developerMode===true,profile:ctx.get?.('profileContext'),isRunning:()=>tracker.snapshot().running||ai.busy,restart:()=>new Promise((resolve,reject)=>{
-    const restartWhenIdle=()=>{if(updateDisposed)return resolve();if(tracker.snapshot().running||ai.busy){restartTimer=setTimeout(restartWhenIdle,2000);restartTimer.unref?.();return}Promise.resolve().then(()=>restartPluginHost(updatePort)).then(resolve,reject)}
+  const updater=createPluginUpdater({version:VERSION,developerMode:()=>ai.settings.developerMode===true,profile:ctx.get?.('profileContext'),isRunning:()=>tracker.runningSessionIds().length>0||ai.busy,restart:()=>new Promise((resolve,reject)=>{
+    const restartWhenIdle=()=>{if(updateDisposed)return resolve();if(tracker.runningSessionIds().length||ai.busy){restartTimer=setTimeout(restartWhenIdle,2000);restartTimer.unref?.();return}Promise.resolve().then(()=>restartPluginHost(updatePort)).then(resolve,reject)}
     restartWhenIdle()
   })})
   ctx.effect(()=>()=>{updateDisposed=true;updater.dispose();clearTimeout(restartTimer);void debugLog.flush()},'dsh-progress: updater and diagnostics')
@@ -160,7 +161,7 @@ export function apply(ctx) {
             plan:{items:focus.items,done:focus.done,total:focus.total},projectBar:{...own.projectBar,elapsedMs:focus.elapsedMs},children:[],
             observer:{...ownObserver,turnUsage:observer.workerUsage?.[focus.id]??ownObserver.turnUsage},settings:ai.settings,display:focus.display}
         }
-        sendJson(res,200,{ok:true,server:{pid:process.pid,startedAt:BOOT_AT},plugin:{name,version:VERSION,host:'>=0.2.2-rc.1'},update:updater.view(),
+        sendJson(res,200,{ok:true,server:{pid:process.pid,startedAt:BOOT_AT},plugin:{name,version:VERSION,host:manifest.engines.dsh},update:updater.view(),
           progress:{...publicProgress(view),children,observer,settings:ai.settings,display:taskEta.display(view,localProgress({...view,children},ai.settings),ai.settings)},worker})
       },
     },
@@ -196,7 +197,7 @@ export function apply(ctx) {
       if(!isLoopback(req)||!originMatches(req)||req.headers['sec-fetch-site']==='cross-site')return sendJson(res,403,{ok:false,error:'same-origin loopback only'})
       if(req.method!=='POST')return sendJson(res,405,{ok:false,error:'POST only'})
       if(action==='check')return sendJson(res,200,{ok:true,update:await updater.check(true)})
-      if(tracker.snapshot().running||ai.busy)return sendJson(res,409,{ok:false,error:'Finish running tasks before updating the plugin'})
+      if(tracker.runningSessionIds().length||ai.busy)return sendJson(res,409,{ok:false,error:'Finish running tasks before updating the plugin'})
       updatePort=req.socket.localPort
       void updater.apply().catch(()=>{})
       sendJson(res,202,{ok:true,update:updater.view()})

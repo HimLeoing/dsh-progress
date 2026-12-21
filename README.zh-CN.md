@@ -13,6 +13,20 @@
 
 **dsh-progress** 是 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Web 端与 Desktop 端任务进度插件。查看总体进度、当前工作、剩余时间和每位队友的进展；选择本地估算或 AI 辅助，按需要展开细节。
 
+## 本轮结束，项目还有多少没做？
+
+如需查看计划，在「插件 → 更多 → 时间线」中开启宿主的实验功能。关闭时仍能查看本轮执行记录、检查结果与估算。
+
+上方显示本轮执行情况。下方的「计划参考」读取 Harness 的跨轮任务树，按各组内的工作量权重计算。图中本轮已结束，计划完成了 3 个末级任务中的 1 个，加上正在进行的工作，加权进度为 **60%**。桌面端验收仍有阻塞。
+
+**检查结果单独追踪。** 修改后再跑测试，面板会更新复测记录。如果测试期间又有改动，旧结果会标为待复核。失败或待复核时暂停倒计时。打开详情可筛选阻塞与暂停项，也可直接跳转到原生时间线。
+
+**多代理协作。** 5 位及以上子代理默认显示为紧凑列表，点击某一行可查看详情，点击「切换卡片」可恢复环形进度。清单仍显示 0/8 时，也能看到各自的估算与当前操作。
+
+![Harness 0.3.0-rc.4](docs/assets/harness-030.png)
+
+隔离 Web 会话实拍，使用示例事件，未调用模型。
+
 ## 两种评估方式
 
 <table>
@@ -54,21 +68,15 @@
 
 ## 安装
 
-需要 **DeepSeek Harness >=0.2.2-rc.1**（Web 端与 Desktop 端）和 **Node.js >=24.9.0**；已在宿主 0.2.2-rc.3 验证。
+**0.2.0-rc1** 已在 Harness **0.3.0-rc.4 Web** 验证。该宿主要求 Node.js `^24.22.3 || >=26.13.1`。插件保留对 Harness >=0.2.2-rc.1 的兼容声明。
 
-从 npm 安装：
-
-```sh
-dsh plugin --profile web add "@himleoing/dsh-progress@0.1.1-rc3"
-```
-
-或从 GitHub 安装同一版本：
+从 GitHub 安装本次候选版，或下载 [安装包](https://github.com/HimLeoing/dsh-progress/releases/download/v0.2.0-rc1/dsh-progress-0.2.0-rc1.tgz)。
 
 ```sh
-dsh plugin --profile web add "github:HimLeoing/dsh-progress#v0.1.1-rc3"
+dsh plugin --profile web add "github:HimLeoing/dsh-progress#v0.2.0-rc1"
 ```
 
-也可从 [Release](https://github.com/HimLeoing/dsh-progress/releases/tag/v0.1.1-rc3) 下载 .tgz 安装包。在插件页启用，重启 Harness，再刷新网页。旧版数据会在目标文件不存在时迁移，原文件保留。
+启用插件、重启 Harness 并刷新页面。旧版数据只在目标文件不存在时迁移，原文件保留。上方 npm 徽章独立显示 npm 渠道的版本。
 
 普通模式检查更新的 RC；开发者模式同时检查更新的 Alpha。符合条件的新版本出现时，任务详情底部版本号旁显示圆形更新按钮。
 

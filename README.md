@@ -13,6 +13,20 @@
 
 **dsh-progress** adds task progress to [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Web and Desktop. See overall progress, current work, estimated remaining time, and each teammate's progress. Choose local estimation or AI assistance, and open details when needed.
 
+## The turn ended. What is still open?
+
+Enable **Plugins → More → Timeline** for the optional plan view. Turn tracking, checks and estimates work with Timeline off.
+
+The top bar tracks this turn. The plan below it spans turns and uses the relative weights within each group. Here, one of three leaf tasks is complete. Partial work brings the plan to **60%**, with desktop validation still blocked.
+
+**Check results are tracked separately.** A successful retry clears the matching failure. Changes made during or after a check require another run. Unresolved checks pause the ETA. Open details to filter blocked or paused work, or jump to the native timeline.
+
+**Parallel work.** Five or more workers start in a compact list. Select a row for details or switch to cards for progress rings. Even when the board still says 0/8, each worker has an independent estimate and current action.
+
+![Harness 0.3.0-rc.4](docs/assets/harness-030.png)
+
+Captured in an isolated Web session with sample events and no model calls.
+
 ## Two assessment modes
 
 <table>
@@ -54,21 +68,15 @@ Both screenshots come from one real verification run: three checklist items, 97 
 
 ## Install
 
-Requires **DeepSeek Harness >=0.2.2-rc.1** (Web and Desktop) and **Node.js >=24.9.0**. Tested on Harness 0.2.2-rc.3.
+**0.2.0-rc1** was tested on Harness **0.3.0-rc.4 Web**. This host requires Node.js `^24.22.3 || >=26.13.1`. The plugin retains its Harness >=0.2.2-rc.1 minimum.
 
-Install from npm:
-
-```sh
-dsh plugin --profile web add "@himleoing/dsh-progress@0.1.1-rc3"
-```
-
-Or install the same version from GitHub:
+Install this candidate from GitHub or download the [archive](https://github.com/HimLeoing/dsh-progress/releases/download/v0.2.0-rc1/dsh-progress-0.2.0-rc1.tgz).
 
 ```sh
-dsh plugin --profile web add "github:HimLeoing/dsh-progress#v0.1.1-rc3"
+dsh plugin --profile web add "github:HimLeoing/dsh-progress#v0.2.0-rc1"
 ```
 
-Or download the .tgz archive from the [release](https://github.com/HimLeoing/dsh-progress/releases/tag/v0.1.1-rc3). Enable the bundle, restart Harness, and reload the Web UI. Eligible legacy data is copied when destination files are absent; originals remain intact.
+Enable the plugin, restart Harness and reload the page. Eligible legacy data is copied only when destination files are absent. The originals remain intact. The npm badge tracks the separate npm channel.
 
 Normal mode checks newer RC releases. Developer mode also checks newer Alpha releases. A circular update button appears beside the version in task details when an eligible release is available.
 

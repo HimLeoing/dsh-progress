@@ -1,5 +1,14 @@
 # Usage and estimation guide
 
+## Evidence and limits
+
+When the entire board is delegated, the local estimate reserves 30% for the lead and 70% for weighted assignments. This split is a heuristic. A worker’s own checklist takes precedence. For a single active assignment the worker’s turn supplies the local evidence. Checked items and estimated progress are shown separately.
+
+- Editing, reading or discussing a timeline adds no local output credit. Plan percentages do not feed the local turn estimate. Optional AI can reference aggregate tree counts and progress. The plugin never requests a host report. Host report charges are outside the probe cost total.
+- Checks match by command and working directory within a turn. Common direct runs include npm test, node --test, pytest and go test. Pipelines, wrappers, background commands or unseen edits may escape detection. A successful command cannot guarantee project acceptance.
+- Each turn tracks up to 64 distinct checks and the latest 16 events. A checklist with active and pending items triggers a review hint and pauses ETA after at least three changes with a passing check and no checklist update. Items are never ticked automatically.
+- With no native timeline, turn tracking continues. History keeps a compact plan snapshot without current reports. A short overview is available in the session panel. Local Web access restrictions still apply.
+
 ## Progress
 
 The panel follows the turn you are reading. Scroll or use the conversation turn navigator to inspect an earlier turn; return to the bottom for the live turn. Retained history is bounded, and an unavailable turn is identified explicitly. A step is a completed agent execution boundary. It is not a known fraction of the total work.

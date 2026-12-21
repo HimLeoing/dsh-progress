@@ -11,7 +11,7 @@ import {readFileSync} from 'node:fs'
 
 const manifest=JSON.parse(readFileSync(new URL('../package.json',import.meta.url)))
 assert.equal(manifest.name,'@himleoing/dsh-progress')
-assert.equal(manifest.version,'0.1.1-rc3')
+assert.ok(readFileSync(new URL('../client.js',import.meta.url),'utf8').includes("const CLIENT_VERSION = '"+manifest.version+"'"))
 for(const [locale,detail] of [['en','docs/plugin.en.md'],['zh','docs/plugin.zh-CN.md']])assert.equal(JSON.parse(readFileSync(new URL(`../locale/${locale}.json`,import.meta.url))).meta.detail,detail)
 assert.ok(manifest.files.includes('docs/plugin.*.md'));assert.ok(manifest.files.includes('docs/assets/*.png'))
 
@@ -101,9 +101,10 @@ assert.equal(styles[0].dataset.dshProgress,'dsh-progress','style marker matches 
 
 assert.deepEqual(injected.sort(), [
   'conversation.composer.dock',
+  'conversation.session.panel.section',
   'shell.overlay',
 ])
-assert.equal(registrations.length, 2)
+assert.equal(registrations.length, 3)
 const bySlot = new Map(registrations.map((entry) => [entry.options.name, entry.options]))
 assert.equal(bySlot.get('shell.overlay').id, 'dsh-progress-progress')
 assert.equal(bySlot.get('conversation.composer.dock').id, 'dsh-progress-session')

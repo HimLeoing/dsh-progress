@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.2.0-rc1
+
+### 简体中文
+
+- 团队任务优先按会话 ID 关联，区分同名子代理和任务转派。5 人及以上默认使用紧凑列表，可切回卡片。主任务和分工分别估算。
+- 减少重复读取团队看板和子代理日志。等待文件生成的只读轮询不增加本地工作量。
+- 新增本轮检查记录。区分失败、复测通过和改动后待复核，识别到未解决的检查时暂停估时。
+- 调整本地估算。时间线管理操作不计产出，测试通过只提高验证阶段的估计。清单长期未变时保留原状态，提示已观察到的改动。
+- 接入 Harness 0.3 会话面板、任务树、目标与进展报告。支持筛选阻塞与暂停项、打开原生时间线和回看本轮操作。任务树只供参考。
+- 针对 Harness 0.3.0-rc.4 Web 验证。该宿主的 Node.js 要求为 `^24.22.3 || >=26.13.1`。旧版没有时间线时仍可使用本地估算与清单。
+- AI 辅助仍默认关闭。插件不会代你修改计划或请求宿主生成报告。
+
+### English
+
+- Match team assignments by session ID, including renamed workers and reassigned tasks. Five or more workers default to a compact list with an optional card view. See separate lead and team estimates.
+- Read worker logs incrementally and reuse the team board per snapshot. Passive file polls no longer add local work credit.
+- Track failed checks, successful retries and changes that need another check. Pause the ETA when check results are unresolved.
+- Exclude timeline management from local output credit. Tests contribute to validation alone. Flag continued changes on an unchanged checklist without ticking off items.
+- See the current turn separately from the cross-turn plan. Open the native timeline, filter blocked or paused tasks, and review goals, reports and recent activity.
+- Verified with Harness 0.3.0-rc.4 Web, which requires Node.js `^24.22.3 || >=26.13.1`. Local estimates and checklists remain available without the timeline.
+- AI assistance stays off by default. The plugin does not edit plans or request host reports.
+
 ## 0.1.1-rc3
 
 ### English

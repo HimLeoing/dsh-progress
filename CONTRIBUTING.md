@@ -1,6 +1,6 @@
 # Contributing
 
-Use DSH `>=0.2.2-rc.1` (currently tested on `0.2.2-rc.2`) with the Web profile and Node.js `>=24.9.0`. The package has no build step or additional runtime dependencies.
+Use the Harness 0.3.0-rc.4 Web profile with Node.js `^24.22.3 || >=26.13.1`. Run `npm test` and `npm pack --dry-run`. Check the no-timeline fallback and verify that the latest check is invalidated by edits. The plugin needs no runtime dependencies or build step.
 
 ```sh
 npm test
