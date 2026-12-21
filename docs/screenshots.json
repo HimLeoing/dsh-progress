@@ -1,27 +1,18 @@
 {
-  "task": "Offline CSV ledger tool",
-  "aiAssistance": false,
-  "host": "0.2.2-rc.3",
-  "plugin": "0.1.1-rc2",
-  "main": "session-959bdb99-dd9f-44d7-a3bc-ffba771692c0",
-  "images": {
-    "turn-start.png": "Second real execution, early phase; native 2x screenshot crop",
-    "turn-mid.png": "Second real execution, main approximately 9%; two resumed teammates complete",
-    "panel-dark.png": "Second real execution, successful completion, dark appearance",
-    "panel-light.png": "Same completed second execution, light appearance",
-    "turn-complete.png": "Second execution authoritative successful completion",
-    "hero-en.png": "Four user-supplied real screenshots, arranged in a two-by-two grid on the right 60%; localized typography on the left 40%. Product pixels are preserved; images are fitted without cropping.",
-    "hero-zh.png": "Four user-supplied real screenshots, arranged in a two-by-two grid on the right 60%; localized typography on the left 40%. Product pixels are preserved; images are fitted without cropping.",
-    "ai-assistance.png": "Third real execution, AI enabled, Off probes; approximately 8% during execution",
-    "ai-diagnostics.png": "Fourth real execution after completion; 5 probe requests, CNY 0.0042 displayed; actual counters and trend crop",
-    "task-details.png": "Fourth real execution: three-item read-only verification, 97 tests passed, AI enabled, developer mode disabled",
-    "developer-mode.png": "Fourth real execution with developer mode enabled before execution: five actual probe records; fixed-height log viewport and footer; mode restored disabled after capture",
-    "annotated-panel-zh.png": "Chinese callouts with leader lines around panel-dark.png; actual center screenshot downscaled to 600 pixels; larger annotation text",
-    "annotated-panel-en.png": "English callouts with leader lines around panel-dark.png; actual center screenshot downscaled to 600 pixels; larger annotation text",
-    "hero-local-overview.png": "User-supplied capture 1: AI disabled, main panel with two completed teammates",
-    "hero-local-details.png": "User-supplied capture 2: AI disabled, checklist and zero probe usage/cost",
-    "hero-ai-overview.png": "User-supplied capture 3: AI enabled, main panel with three completed teammates",
-    "hero-ai-details.png": "User-supplied capture 4: AI enabled, checklist, usage, cost and progress chart"
-  },
-  "note": "Product captures are actual UI screenshots. The README cover uses the four images explicitly supplied by the user; screenshot pixels are not redrawn. Other captures retain their original provenance above. Diagrams and surrounding typography are separate explanatory artwork."
+  "host": "DeepSeek Harness Web 0.3.0-rc.4",
+  "plugin": "0.2.1-rc1",
+  "theme": "滑动变祖",
+  "capture": "Chrome, 2x device scale. Panel and detail regions captured from the running plugin. The cover and annotated views use these screenshots.",
+  "runs": [
+    {
+      "task": "Coffee shop report. Two subagents summarize sales and write tests. The lead runs four tests before creating the report, leaving a recheck pending.",
+      "aiAssistance": false,
+      "images": ["turn-start.png", "turn-mid.png", "turn-complete.png", "panel-dark.png", "panel-light.png", "hero-local-overview.png", "hero-local-details.png", "harness-030.png"]
+    },
+    {
+      "task": "Recheck the report and verify repeated categories. Five tests pass. Eight progress probes are recorded.",
+      "aiAssistance": true,
+      "images": ["ai-assistance.png", "ai-diagnostics.png", "task-details.png", "developer-mode.png", "hero-ai-overview.png", "hero-ai-details.png"]
+    }
+  ]
 }

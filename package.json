@@ -1,6 +1,6 @@
 {
   "name": "@himleoing/dsh-progress",
-  "version": "0.2.0-rc1",
+  "version": "0.2.1-rc1",
   "type": "module",
   "description": "DeepSeek Harness 进度条。代码可以 Vibe，进度必须 Visible。",
   "exports": {
@@ -23,9 +23,12 @@
     "CHANGELOG.md",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
-    "docs/assets/*.svg",
+    "docs/assets/npm-downloads*.svg",
+    "docs/assets/stars*.svg",
     "docs/plugin.*.md",
     "docs/assets/*.png",
+    "!docs/assets/hero-local-*.png",
+    "!docs/assets/hero-ai-*.png",
     "docs/assets/*.jpg",
     "docs/guide.*.md",
     "screenshots.json"
