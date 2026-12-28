@@ -99,7 +99,7 @@ Task details include checklists, trends, and built-in probe pricing. Developer m
 
 ## Project activity
 
-<table><tr><th width="50%">npm cumulative downloads</th><th width="50%">Star observations</th></tr><tr><td><img src="docs/assets/npm-downloads.svg?v=e1e5a7287f6b" width="420" alt="Cumulative npm downloads for @himleoing/dsh-progress by UTC date"></td><td><img src="docs/assets/stars.svg?v=b3c64e9f314d" width="420" alt="Current stars and history sampling status"></td></tr></table>
+<table><tr><th width="50%">npm cumulative downloads</th><th width="50%">Star observations</th></tr><tr><td><img src="docs/assets/npm-downloads.svg?v=e1e5a7287f6b" width="420" alt="Cumulative npm downloads for @himleoing/dsh-progress by UTC date"></td><td><img src="docs/assets/stars.svg?v=e36833aeac01" width="420" alt="Current stars and history sampling status"></td></tr></table>
 
 Checked every 15 minutes; charts update when public API data changes. GitHub Actions scheduling and image caching can add a delay. The npm chart shows cumulative downloads of all versions of `@himleoing/dsh-progress` since publication: UTC date on the x-axis and total downloads on the y-axis. npm publishes statistics with a delay; the chart labels the data cutoff separately from its refresh date. Star history starts with the first observation; earlier values are not reconstructed.
 
